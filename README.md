@@ -8,8 +8,12 @@ Sentuh kupu-kupu atau pilih **Buka surat**. Untuk pindah halaman, geser ke sampi
 
 ### Menyimpan kenangan
 
-Lewat **Titip pesan**, kamu bisa menyertakan catatan untuk dirimu sendiri. Unduh dan simpan file HTML baru yang dibuat di perangkatmu. Buka kembali salinan itu untuk membaca atau menambahkan pesan. Halaman publik di GitHub tidak berubah. Siapa pun yang memiliki file salinan bisa membaca catatan di dalamnya.
+Pilih **Daftar cerita → Simpan offline** untuk mengunduh surat lengkap tanpa menambahkan catatan. Lewat **Titip pesan**, kamu bisa menyertakan catatan untuk dirimu sendiri. Unduh dan simpan file HTML baru yang dibuat di perangkatmu. Buka kembali salinan itu untuk membaca atau menambahkan pesan. Halaman publik di GitHub tidak berubah. Siapa pun yang memiliki file salinan bisa membaca catatan di dalamnya.
 
 ### Tentang web ini
 
 Seluruh isi, ilustrasi, huruf, dan musik tersimpan di `index.html`. File bisa dibuka langsung dari peramban tanpa proses build. Musik dibuat dengan Web Audio. Lisensi huruf Cormorant Garamond, Caveat, dan DM Sans disertakan dalam HTML.
+
+### Memeriksa tampilan
+
+Buka [uji layar](tests/layar.html) di peramban untuk meninjau lima ukuran HP dan tablet. Periksa posisi kupu-kupu, navigasi bab, serta tampilan dialog di tiap ukuran.

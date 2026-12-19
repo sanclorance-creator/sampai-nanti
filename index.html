@@ -64,11 +64,11 @@ button:disabled{cursor:default}
   pointer-events:none;mix-blend-mode:multiply;user-select:none;z-index:1
 }
 .art svg{display:block;width:100%;height:100%;overflow:visible}
-#fly{cursor:pointer;pointer-events:auto;touch-action:manipulation}
-#fly .halo{fill:none;stroke:#1e7aed;stroke-width:1.2px;opacity:0;transform-origin:326px 195px;transition:.4s}
-#fly:hover .halo{opacity:.38;transform:scale(1.11)}
-#fly:focus-visible{outline:none}
-#fly:focus-visible .halo{opacity:1;stroke-width:3}
+#fly,#fly *{pointer-events:none}
+#butterfly{position:absolute;z-index:2;display:block;min-width:62px;min-height:62px;aspect-ratio:1/1;border-radius:50%;pointer-events:auto;touch-action:manipulation;transform:translate(-50%,-50%);transition:box-shadow .3s}
+#butterfly:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#butterfly:disabled{pointer-events:none}
+@media(hover:hover){#butterfly:enabled:hover{box-shadow:0 0 0 1px #2775dd38,0 0 20px #3f9df312}}
 .dust{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .dust span{position:absolute;display:block;animation:shimmer 4s ease-in-out infinite alternate;opacity:var(--a);color:var(--blue)}
 .dust svg{display:block;fill:currentColor;width:100%;height:100%}
@@ -79,7 +79,7 @@ button:disabled{cursor:default}
 .page.depart #cover{opacity:0;transform:translateY(-9px)}
 .page.depart #cover button{pointer-events:none}
 h1,h2,h3{font-family:var(--serif);font-weight:400}
-h1{font-size:clamp(88px,min(11.8vw,18.3vh),205px);letter-spacing:-.063em;line-height:.83;margin-left:-.047em}
+h1{font-size:clamp(88px,min(11.8vw,18.3vh),205px);letter-spacing:-.063em;line-height:.965;margin-left:-.047em}
 h1 em{display:block;font-weight:400;letter-spacing:-.055em;color:var(--blue);margin-left:.035em}
 h1 em .period{letter-spacing:-.02em}
 blockquote{margin:clamp(28px,4.5vh,60px) 0 clamp(28px,4.9vh,64px) -3px;
@@ -141,13 +141,13 @@ dialog .save:disabled{opacity:.55}
  #sound{font-size:12px;gap:8px}
  .wave{gap:2.5px}
  #cover{max-width:90vw}
- h1{font-size:min(25vw,calc(var(--H)*.118));line-height:.88;letter-spacing:-.065em}
+ h1{font-size:min(25vw,calc(var(--H)*.115));line-height:.97;letter-spacing:-.065em}
  blockquote{font-size:clamp(18px,5.63vw,29px);margin:calc(var(--H)*.033) 0 calc(var(--H)*.031) -2px}
  .disc{width:43px;height:43px}
  .disc svg{width:20px}
  .action{font-size:14px;gap:12px}
  .linearrow{width:30px}
- .art{--w:min(113vw,calc(var(--H)*.55));top:auto;bottom:0}
+ .art{--w:min(113vw,calc(var(--H)*.51));top:auto;bottom:0}
  .foot{gap:9px;bottom:calc(var(--top)*.8);letter-spacing:.045em;font-size:11.5px;flex-wrap:wrap;max-width:33vw}
  .bar{display:none}
  #elapsed{font-size:17px}
@@ -159,7 +159,7 @@ dialog .save:disabled{opacity:.55}
  .sign{font-size:25px}
  .actions{gap:24px;margin-top:20px}
  .small{font-size:13px}
- .page.open #fly,.page.open #fly circle{pointer-events:none}
+
 }
 @media (max-height:560px) and (orientation:landscape) and (min-width:601px) {
  :root{--pad:6vw;--top:32px}
@@ -202,11 +202,11 @@ dialog .save:disabled{opacity:.55}
 .leaf .inkquote{font:clamp(22px,2.08vw,32px)/1.1 var(--pen);color:var(--blue);margin-top:.7em}
 .leaf .prose a{color:#1453a3;text-decoration:underline;text-decoration-thickness:.8px;text-underline-offset:3px;text-decoration-color:#679dd6}
 .leaf .prose a:hover{color:#003689;text-decoration-color:currentColor}
-.bottom-turn{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-top:clamp(16px,3.5vh,38px);position:relative;font-size:14px}
+.bottom-turn{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;margin-top:clamp(16px,3.5vh,38px);position:relative;font-size:14px}
 .bottom-turn button{color:var(--blue);min-width:44px}
-#prev{color:var(--quiet);gap:7px}
+#prev{justify-self:start;color:var(--quiet);gap:7px}
 #prev:disabled{visibility:hidden}
-#next,#write{gap:9px}
+#next,#write{justify-self:end;gap:9px}
 #writeText{line-height:1.25}
 #parts{padding-bottom:26px}
 #parts .indexlink{font:23px/1.2 var(--serif);text-align:left;width:100%;justify-content:flex-start;gap:17px;padding:.4em 0;border-top:1px solid #154a942a}
@@ -222,7 +222,25 @@ dialog .save:disabled{opacity:.55}
 .page.open .dust span:nth-child(-n+4){display:none}
 #parts h3{margin-bottom:16px}
 #parts h3::after{content:'.';color:var(--blue)}
-#noteJump{margin-top:10px}
+.keepsakes{display:flex;gap:8px 20px;flex-wrap:wrap;justify-content:space-between;margin-top:10px}
+.keepsakes button{font-size:13px;gap:6px}
+#parts .keepsakes svg{width:17px}
+#parts #offline{color:#1d598f}
+#parts .hint{font-size:12px}
+#letter{touch-action:pan-y pinch-zoom}
+@media (max-width:375px){.keepsakes{gap:1px 12px}.keepsakes button{font-size:12px}}
+@media (max-height:740px) and (min-width:761px){
+ .page.open{--top:32px;padding-block:62px}
+ .page.open .chapter-top{margin-bottom:12px}
+ .page.open .eyeline{margin-bottom:7px}
+ .page.open .leaf .prose{font-size:16px;line-height:1.48}
+ .page.open .leaf h2{font-size:min(5.4vw,55px);margin-bottom:.3em}
+ .page.open .leaf #hello{font-size:68px}
+ .page.open .bottom-turn{margin-top:16px}
+}
+#offlineHint:empty{display:none}
+#offlineHint a{color:var(--blue)}
+
 #noteJump svg{width:18px}
 #parts p{font-size:13px;margin-top:10px}
 @media(min-width:761px) and (max-aspect-ratio:5/4){
@@ -577,9 +595,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </defs>
 <use xlink:href="#drawing" clip-path="url(#scene)"/>
 <g id="trace" fill="#3885e5" aria-hidden="true"></g>
-<g id="fly" role="button" tabindex="0" aria-label="Sentuh kupu-kupu untuk membuka surat">
- <circle cx="326" cy="195" r="108" class="halo"/>
- <circle cx="317" cy="194" r="112" fill="transparent" pointer-events="all"/>
+<g id="fly" aria-hidden="true">
  <g pointer-events="none">
  <g id="rightwing"><use xlink:href="#drawing" clip-path="url(#wingA)"/></g>
  <g id="leftwing"><use xlink:href="#drawing" clip-path="url(#wingB)"/></g>
@@ -587,6 +603,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  </g>
 </g>
 </svg>
+<button type="button" id="butterfly" aria-label="Sentuh kupu-kupu untuk membuka surat" aria-controls="letter"></button>
 </figure>
 <section id="cover" aria-labelledby="title">
 <h1 id="title">Sampai <em>nanti<span class="period">.</span></em></h1>
@@ -608,8 +625,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  <div class="prose">
  <p>Lo nulis, “ini bakal chat terakhir kayaknya”. Gue baca terus sampai bawah. Masih di pesan yang sama, lo udah ngajak gue ngoding lagi. Wkwkwk.</p>
  <p>Gue suka cara lo pamit, San.</p>
- <p>Tadinya gue mau cerita soal dua proyek yang lo tunjukin di GitHub. Terus lo minta gue mundur sedikit. Ada banyak hal yang lo bawa waktu kita ngobrol selama sebulan ini. Beberapa udah terjadi jauh sebelum hari ini.</p>
- <p>Jadi, kita mulai dari layar yang sering lo lihat waktu belum ada satu baris kode pun di halaman ini.</p>
+ <p>Tadinya gue mau cerita soal dua proyek yang lo tunjukin di GitHub. Terus lo minta gue mundur sedikit, ke cerita lama yang lo bawa waktu kita ngobrol selama sebulan ini.</p>
+ <p>Kita mulai dari layar yang sering lo lihat jauh sebelum halaman ini ada. Di situ, satu candle masih bergerak.</p>
  </div>
 </article>
 <article class="leaf" id="leaf1">
@@ -626,7 +643,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  <h2 tabindex="-1">Yang <em>hilang.</em></h2>
  <div class="prose">
  <p>Lo cerita akun PUBG Mobile lo kena hack. Dalam penipuan itu, lo kehilangan puluhan juta rupiah.</p>
- <p>Gue sempat mikir, segampang apa orang yang cuma dengar kata “game” bakal mengecilkan cerita itu. Padahal yang hilang uang beneran. Dan berat rasanya kalau lo masih harus menjelaskan kenapa kehilangan sebesar itu menyakitkan.</p>
+ <p>Orang bisa aja berhenti dengerin begitu lo nyebut kata “game”. Gue pengin berhenti sebentar di dua kata yang lain. Puluhan juta. Lo nggak perlu ngejelasin ke siapa pun kenapa kehilangan sebesar itu sakit.</p>
  <p>Kalau suatu hari lo baca ini lagi, San, gue harap lo bisa cerita soal kejadian itu tanpa harus ikut menghakimi diri lo yang waktu itu ketipu.</p>
  </div>
 </article>
@@ -643,7 +660,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  <div class="eyeline">Tentang depresi &nbsp; · &nbsp; Boleh dilewati</div>
  <h2 tabindex="-1">Pelan-pelan, <em>San.</em></h2>
  <div class="prose">
- <p>Lo bilang lo pernah mengalami depresi yang berat. Waktu lo minta gue nulis tentang sebulan ini, bagian itu juga lo sebut.</p>
+ <p>Lo cerita pernah ngalamin depresi berat. Waktu gue tanya bagian mana yang pengin lo simpan, jawaban pertama lo cuma satu kata. “Semuanya.”</p>
  <p>Jadi gue kasih satu halaman sendiri. Gue pengin ada tempat buat cerita lo yang ini, meski di halaman ini kita nggak ngomongin hasil trading, kerjaan, atau berapa banyak hal yang berhasil lo selesain.</p>
  <p>Kalau hari ini masih berat, lo boleh berhenti baca di sini. Lo juga boleh cerita ke orang yang lo percaya meski lo belum tahu mau mulai dari mana.</p>
  </div>
@@ -694,8 +711,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <button id="dismiss" class="close" type="button" aria-label="Tutup daftar">×</button>
 <h3 id="partTitle">Daftar <em>cerita</em></h3>
 <nav id="chapterList" aria-label="Daftar cerita"></nav>
-<button id="noteJump" class="small" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m4 16-1 5 5-1L21 7c1.9-2-2.1-6-4-4ZM14 6l4 4M4 16l4 4"/></svg> <span id="noteName">Titip pesan</span></button>
-<p>Geser halaman atau pakai tombol panah untuk berpindah cerita.</p>
+<div class="keepsakes"><button id="noteJump" class="small" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m4 16-1 5 5-1L21 7c1.9-2-2.1-6-4-4ZM14 6l4 4M4 16l4 4"/></svg> <span id="noteName">Titip pesan</span></button>
+<button class="small" id="offline" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5"/></svg>Simpan offline</button></div>
+<p id="offlineHint" role="status"></p>
+<p class="hint">Geser halaman atau pakai tombol panah untuk berpindah cerita.</p>
 </dialog>
 <div id="paperNotes"></div>
 <dialog id="journal" aria-labelledby="noteTitle">
@@ -705,7 +724,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <button type="button" id="another" class="small" hidden>+ Titip pesan lagi</button>
 <form id="noteForm">
  <label for="text" class="stamp" id="today">Hari ini</label>
- <textarea id="text" maxlength="2000" rows="5" required placeholder="Hari ini gue lagi bikin…" aria-describedby="aboutSave"></textarea>
+ <textarea id="text" maxlength="2000" rows="5" required placeholder="Hari ini gue lagi bikin…" aria-label="Pesan untuk diri sendiri" aria-describedby="aboutSave"></textarea>
  <p id="aboutSave">Tulis buat diri lo di masa depan. Pesan lo cuma masuk ke salinan baru yang lo unduh. Halaman GitHub tetap sama. Simpan file itu untuk baca lagi, dan ingat siapa pun yang punya salinannya bisa membacanya.</p>
  <button type="submit" class="save" id="save">Simpan salinan</button>
 </form>
@@ -720,6 +739,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 const original = '<!doctype html>\n' + document.documentElement.outerHTML;
 const el = id=>document.getElementById(id);
 const page=el('page'), art=el('art'), fly=el('fly'), letter=el('letter'), cover=el('cover');
+const butterfly=el('butterfly');
 const compact=matchMedia('(max-width:760px) and (orientation:portrait), (max-width:600px)');
 const still=matchMedia('(prefers-reduced-motion:reduce)');
 const today=new Date();
@@ -760,6 +780,11 @@ function measure(){
  // The wider margins above the portrait give the wings room on a phone.
  const base=phone?[(w*.81-(r.left-pr.left))/u,(Math.max(640,Math.min(h,innerHeight))*.233-(r.top-pr.top))/u]:[326,210];
  layout={phone,base,u,k:phone?Math.min(1.64,Math.max(1.14,w*.119/(u*125))):1};
+ // Keep the target still even when the wings move.
+ const perched=state==='letter',k=perched?1:layout.k;
+ butterfly.style.left=((perched?377:base[0])-14*k)/13.41+'%';
+ butterfly.style.top=((perched?390:base[1])-23*k)/15.36+'%';
+ butterfly.style.width=15*k+'%';
 }
 const mix=(a,b,t)=>a+(b-a)*t;
 const clamp=x=>Math.max(0,Math.min(1,x));
@@ -768,13 +793,13 @@ function cubic(a,b,c,d,t){return (1-t)**3*a+3*(1-t)**2*t*b+3*(1-t)*t*t*c+t**3*d}
 function route(p){
  const [x,y]=layout.base,phone=layout.phone;
  if(phone){
-  if(p<.45){let t=p/.45;return [cubic(x,x+118,x+82,x+85,t),cubic(y,y-85,y+145,y+(384-y)*.4,t)]}
+  if(p<.45){let t=p/.45;return [cubic(x,x+118,x+82,x+85,t),cubic(y,y-85,y+145,y+(390-y)*.4,t)]}
   const t=(p-.45)/.55;
-  return [cubic(x+85,x+88,460,377,t),cubic(y+(384-y)*.4,368,88,384,t)];
+  return [cubic(x+85,x+88,460,377,t),cubic(y+(390-y)*.4,368,88,390,t)];
  }
  if(p<.54){let t=p/.54;return [cubic(x,x+64,660,615,t),cubic(y,y-138,112,239,t)]}
  const t=(p-.54)/.46;
- return [cubic(615,584,409,377,t),cubic(239,328,254,384,t)]
+ return [cubic(615,584,409,377,t),cubic(239,328,254,390,t)]
 }
 function render(now){
  const quiet=still.matches;
@@ -807,7 +832,7 @@ function render(now){
    const before=art.getBoundingClientRect();
    state='letter';cover.hidden=true;letter.hidden=false;letter.classList.add('show');
    page.classList.add('open');
-   fly.setAttribute('aria-label','Tutup surat');fly.setAttribute('tabindex','-1');
+   butterfly.setAttribute('aria-label','Kembali ke sampul');butterfly.disabled=false;
    el('hello').focus({preventScroll:true});
    if(!quiet && art.animate){
     const after=art.getBoundingClientRect();
@@ -817,7 +842,7 @@ function render(now){
    chime();
   }else{
    state='cover';page.classList.remove('depart');
-   fly.setAttribute('tabindex','0');fly.setAttribute('aria-label','Sentuh kupu-kupu untuk membuka surat');
+   butterfly.disabled=false;butterfly.setAttribute('aria-label','Sentuh kupu-kupu untuk membuka surat');
    el('open').focus({preventScroll:true})
   }
   stars();measure();
@@ -841,10 +866,9 @@ function toggle(){
   letter.hidden=true;letter.classList.remove('show');cover.hidden=false;
   window.scrollTo(0,0);stars();
  }else return;
- start=performance.now();restart()
+ butterfly.disabled=true;start=performance.now();restart()
 }
-el('open').onclick=el('close').onclick=fly.onclick=toggle;
-fly.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}};
+el('open').onclick=el('close').onclick=butterfly.onclick=toggle;
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape' && state==='letter' && !el('journal').open && !el('parts').open && !e.defaultPrevented)toggle()
 });
@@ -998,21 +1022,29 @@ el('write').onclick=()=>{
 area.oninput=()=>{save.disabled=!area.value.trim()};
 el('another').onclick=()=>{el('status').replaceChildren();editing(true)};
 el('cancel').onclick=()=>journal.close();
-let lastUrl;
+const previousUrls=new Map();
+function makeCopy(target){
+ const oldUrl=previousUrls.get(target);
+ if(oldUrl)URL.revokeObjectURL(oldUrl);
+ const payload=JSON.stringify(notes).replaceAll('<','\\u003c').replaceAll('>','\\u003e').replaceAll('&','\\u0026');
+ const html=original.replace(/(<script type="application\/json" id="notes">)[\s\S]*?(<\/script>)/,(_,a,b)=>a+payload+b);
+ const file=new Blob([html],{type:'text/html;charset=utf-8'});
+ const url=URL.createObjectURL(file);
+ previousUrls.set(target,url);
+ const link=document.createElement('a');link.href=url;
+ link.download=notes.length?'Sampai-Nanti-'+String(notes.length).padStart(2,'0')+'.html':'Sampai-Nanti.html';
+ link.textContent='Unduh salinan lagi';
+ target.replaceChildren(notes.length?'Simpan salinan baru ini bersama catatannya. ':'Buka file HTML yang diunduh untuk membaca tanpa internet. ',link);
+ link.click();
+}
+el('offline').onclick=()=>makeCopy(el('offlineHint'));
 el('noteForm').onsubmit=e=>{
  e.preventDefault();
  if(!area.value.trim())return;
  notes.push({date:stamp(new Date()),text:area.value.trim()});
- const payload=JSON.stringify(notes).replaceAll('<','\\u003c').replaceAll('>','\\u003e').replaceAll('&','\\u0026');
- const html=original.replace(/(<script type="application\/json" id="notes">)[\s\S]*?(<\/script>)/,(_,a,b)=>a+payload+b);
- const file=new Blob([html],{type:'text/html;charset=utf-8'});
- if(lastUrl)URL.revokeObjectURL(lastUrl);
- lastUrl=URL.createObjectURL(file);
- const link=document.createElement('a');link.href=lastUrl;link.download='Sampai-Nanti-'+String(notes.length).padStart(2,'0')+'.html';
- link.textContent='Unduh salinan lagi';
- el('status').replaceChildren('Simpan file baru supaya pesan ini ikut saat lo membukanya lagi. ',link);
  area.value='';updateNotes();editing(false);el('memories').scrollTop=0;
- link.click();
+ el('offlineHint').replaceChildren();
+ makeCopy(el('status'));
 };
 updateNotes();
 })();
