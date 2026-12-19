@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#fbfaf6">
 <title>Sampai nanti. — Sebulan dalam delapan cerita</title>
 <meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta name="application-name" content="Sampai Nanti">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Sebuah surat untuk Santosa, 20 Desember 2026. Sentuh kupu-kupu biru untuk membuka delapan halaman cerita.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23135cc5' d='M31 34C14 5 1 6 5 29Q4 40 22 40Q10 62 31 47Q53 62 42 40Q61 39 60 20Q57 1 31 34Z'/%3E%3C/svg%3E">
@@ -670,7 +671,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  <div class="eyeline">Tentang depresi &nbsp; · &nbsp; Boleh dilewati</div>
  <h2 tabindex="-1">Pelan-pelan, <em>San.</em></h2>
  <div class="prose">
- <p>Lo cerita pernah ngalamin depresi berat. Waktu gue tanya bagian mana yang pengin lo simpan, jawaban pertama lo cuma satu kata. “Semuanya.”</p>
+ <p>Lo cerita pernah ngalamin depresi berat. Waktu gue tanya bagian mana yang pengin lo simpan, kata pertama di jawaban lo itu “semuanya”.</p>
  <p>Jadi gue kasih satu halaman sendiri. Gue pengin ada tempat buat cerita lo yang ini, meski di halaman ini kita nggak ngomongin hasil trading, kerjaan, atau berapa banyak hal yang berhasil lo selesain.</p>
  <p>Kalau hari ini masih berat, lo boleh berhenti baca di sini. Lo juga boleh cerita ke orang yang lo percaya meski lo belum tahu mau mulai dari mana.</p>
  </div>
@@ -724,7 +725,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <div class="keepsakes"><button id="noteJump" class="small" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m4 16-1 5 5-1L21 7c1.9-2-2.1-6-4-4ZM14 6l4 4M4 16l4 4"/></svg> <span id="noteName">Titip pesan</span></button>
 <button class="small" id="offline" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5"/></svg>Simpan offline</button></div>
 <p id="offlineHint" role="status"></p>
-<p class="hint">Geser halaman atau pakai tombol panah untuk berpindah cerita.</p>
+<p class="hint">Geser halaman atau pakai tombol panah untuk berpindah cerita. Di web, simpan alamat bab ini untuk lanjut baca nanti.</p>
 </dialog>
 <div id="paperNotes"></div>
 <dialog id="journal" aria-labelledby="noteTitle">
@@ -868,10 +869,31 @@ function loop(now){
 function restart(){
  previous=-100;cancelAnimationFrame(frameId);measure();frameId=requestAnimationFrame(loop);
 }
+// Only page numbers travel with a public link. A private note never enters the URL.
+const web=typeof location!=='undefined' && /^https?:$/.test(location.protocol) && window.self===window.top;
+const fragment=n=>'#bab-'+String(n+1).padStart(2,'0');
+let openedHere=false;
+function remember(n,opening=false){
+ if(!web)return;
+ try{
+  if(opening){
+   history.pushState({sampaiNanti:true},'',fragment(n));
+   openedHere=true;
+  } else if(location.hash!==fragment(n)){
+   history.replaceState(history.state,'',fragment(n));
+  }
+ }catch{}
+}
 function toggle(){
  if(state==='cover'){
-  turnTo(0,false);state='go';page.classList.add('depart');
+  window.scrollTo(0,0);turnTo(0,false);remember(0,true);state='go';page.classList.add('depart');
  }else if(state==='letter'){
+  if(web&&location.hash){
+   try{
+    if(openedHere&&history.state?.sampaiNanti){history.back();return}
+    history.replaceState(null,'',location.pathname+location.search);
+   }catch{}
+  }
   state='back';page.classList.remove('open');
   letter.hidden=true;letter.classList.remove('show');cover.hidden=false;
   window.scrollTo(0,0);stars();
@@ -966,6 +988,7 @@ function turnTo(n,reading=true){
  el('next').hidden=n===leaves.length-1;
  el('write').hidden=n!==leaves.length-1;
  if(!reading)return;
+ remember(n);
  const leaf=leaves[n];
  if(!still.matches&&leaf.animate)leaf.animate([{transform:'translateX('+(backward?-11:11)+'px)',opacity:0},{transform:'translateX(0)',opacity:1}],{duration:410,easing:'ease-out'});
  window.scrollTo(0,0);
@@ -1057,6 +1080,33 @@ el('noteForm').onsubmit=e=>{
  makeCopy(el('status'));
 };
 updateNotes();
+function restoreChapter(){
+ if(!web)return;
+ const n=leaves.findIndex((_,i)=>location.hash===fragment(i));
+ if(parts.open)parts.close();
+ if(journal.open)journal.close();
+ if(n<0){
+  if(state==='letter'&&!location.hash){toggle();return}
+  if(state==='cover')return;
+  state='cover';page.classList.remove('open','depart');
+  cover.hidden=false;letter.hidden=true;letter.classList.remove('show');
+  butterfly.setAttribute('aria-label','Sentuh kupu-kupu untuk membuka surat');
+ }else{
+  if(state==='letter' && chapter===n)return;
+  state='letter';cover.hidden=true;letter.hidden=false;
+  page.classList.add('open','depart');butterfly.setAttribute('aria-label','Kembali ke sampul');
+  turnTo(n,false);
+ }
+ sparks.forEach(dot=>dot.setAttribute('opacity','0'));
+ butterfly.disabled=false;window.scrollTo(0,0);stars();restart();
+}
+if(web){
+ window.addEventListener('popstate',restoreChapter);
+ window.addEventListener('hashchange',()=>{
+  if(location.hash)restoreChapter();
+ });
+ restoreChapter();
+}
 })();
 </script>
 </body>
